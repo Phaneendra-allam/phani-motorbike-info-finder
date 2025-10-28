@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🏍️ Motorbike Info Finder</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+      color: #fff;
+      text-align: center;
+      padding: 40px;
+    }
+    #chat-box {
+      background: rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 20px;
+      width: 80%;
+      margin: auto;
+      min-height: 200px;
+      text-align: left;
+      white-space: pre-wrap;
+    }
+    input, button {
+      padding: 10px;
+      margin: 10px;
+      border: none;
+      border-radius: 6px;
+    }
+    input {
+      width: 60%;
+    }
+    button {
+      background: #00aaff;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0088cc;
+    }
+    .bike-card {
+      background: rgba(255,255,255,0.15);
+      border-radius: 12px;
+      padding: 15px;
+      margin-top: 15px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+    }
+    .bike-card img {
+      width: 200px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    }
+    .bike-info {
+      flex: 1;
+    }
+  </style>
+</head>
+<body>
+  <h1>🏍️ Motorbike Info Finder</h1>
+  <div id="chat-box">Hi! Type a bike name like “KTM Duke 200” or “Yamaha R15”...</div><br>
+  <input type="text" id="prompt" placeholder="Search for a bike..." />
+  <button onclick="findBike()">Search</button>
+
+  <script>
+    const bikeData = {
+      "ktm duke 200": {
+        name: "KTM Duke 200",
+        brand: "KTM",
+        engine: "199.5 cc single-cylinder, liquid-cooled",
+        mileage: "35 km/l",
+        topSpeed: "142 km/h",
+        price: "₹1.97 lakh (ex-showroom)",
+        description: "The KTM Duke 200 offers a powerful engine with agile handling, making it a perfect street naked bike for enthusiasts.",
+        image: " https://imgd.aeplcdn.com/642x361/n/cw/ec/45535/ktm-duke-200-right-front-three-quarter28.jpeg?wm=2&q=75"
+      },
+
+
+      "ktm rc 390": {
+        name: "KTM RC 390",
+        brand: "KTM",
+        engine: "373.2 cc single-cylinder, liquid-cooled",
+        mileage: "29 km/l",
+        topSpeed: "170 km/h",
+        price: "₹3.18 lakh (ex-showroom)",
+        description: "The KTM RC 390 is a fully faired supersport bike designed for performance, featuring aggressive styling and advanced tech.",
+        image: " https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSsB4caxuXHSNdkCyGJOGY1my-7KPjZlOU0WQ&s"
+      },
+      "yamaha r15 v4": {
+        name: "Yamaha R15 V4",
+        brand: "Yamaha",
+        engine: "155 cc liquid-cooled, 4-valve",
+        mileage: "40 km/l",
+        topSpeed: "150 km/h",
+        price: "₹1.82 lakh (ex-showroom)",
+        description: "The Yamaha R15 V4 is a popular sports bike known for its sleek design, VVA engine technology, and excellent track performance.",
+        image: "https://5.imimg.com/data5/WHATSAPP/Default/2024/2/386358316/AP/OA/GV/189656665/new-product-500x500.jpeg"
+      },
+      "royal enfield classic 350": {
+        name: "Royal Enfield Classic 350",
+        brand: "Royal Enfield",
+        engine: "349 cc single-cylinder, air-oil cooled",
+        mileage: "37 km/l",
+        topSpeed: "120 km/h",
+        price: "₹2.24 lakh (ex-showroom)",
+        description: "A timeless motorcycle with vintage styling, reliable engine, and the signature thump — the Classic 350 is a legend reborn.",
+        image: "https://cdn.dealerspike.com/imglib/v1/800x600/imglib/Assets/Inventory/D0/67/D0674D3B-3684-4E14-8A29-CE4B626CFAF2.jpg"
+      },
+      "bajaj dominar 400": {
+        name: "Bajaj Dominar 400",
+        brand: "Bajaj",
+        engine: "373.3 cc liquid-cooled, single-cylinder",
+        mileage: "28 km/l",
+        topSpeed: "155 km/h",
+        price: "₹2.30 lakh (ex-showroom)",
+        description: "A muscular touring motorcycle that offers excellent stability, LED lighting, and a performance-packed engine.",
+        image: "https://gaadiwaadi.com/wp-content/uploads/2020/07/Modified-Bajaj-Dominar-K-Speed-1.jpg"
+      }
+    };
+
+    function findBike() {
+      const input = document.getElementById('prompt').value.trim().toLowerCase();
+      if (!input) return alert("Please type a bike name!");
+
+      document.getElementById('chat-box').textContent += `\n\n🧍You: ${input}`;
+      const bike = bikeData[input];
+
+      if (bike) {
+        const reply = `
+        <div class="bike-card">
+          <img src="${bike.image}" alt="${bike.name}">
+          <div class="bike-info">
+            <h2>${bike.name}</h2>
+            <p><strong>Brand:</strong> ${bike.brand}</p>
+            <p><strong>Engine:</strong> ${bike.engine}</p>
+            <p><strong>Mileage:</strong> ${bike.mileage}</p>
+            <p><strong>Top Speed:</strong> ${bike.topSpeed}</p>
+            <p><strong>Price:</strong> ${bike.price}</p>
+            <p><strong>About:</strong> ${bike.description}</p>
+          </div>
+        </div>
+        `;
+        document.getElementById('chat-box').innerHTML += `\n🤖 AI: ${reply}`;
+      } else {
+        document.getElementById('chat-box').innerHTML += `\n🤖 AI: Sorry 😕 I don’t have info for that bike yet. Try "KTM Duke 200", "Yamaha R15 V4", "Royal Enfield Classic 350", or "Bajaj Dominar 400".`;
+      }
+
+      document.getElementById('prompt').value = '';
+    }
+  </script>
+</body>
+</html>
